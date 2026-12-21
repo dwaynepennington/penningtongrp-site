@@ -873,12 +873,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    Reveal on scroll
    ========================================================================== */
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1), transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.reveal.is-in { opacity: 1; transform: none; }
+.js .reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -888,3 +888,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Hero chart (decorative): planned vs earned vs forecast */
+.hero__viz { display: none; }
+@media (min-width: 1120px) {
+  .hero > .wrap { position: relative; }
+  .hero__viz { display: block; position: absolute; right: var(--space-6); top: 50%; transform: translateY(-50%); width: min(40vw, 470px);
+    padding: var(--space-5); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(12,6,52,.55); backdrop-filter: blur(6px);
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
+}
+.hero__viz svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hv__t { fill: rgba(255,255,255,.6); font: 500 11px var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; }
+.hv__l { fill: rgba(255,255,255,.5); font: 400 10.5px var(--font-mono, monospace); }
+.hv__l--r { fill: var(--color-accent-text); }
+.hv__ax { stroke: rgba(255,255,255,.18); fill: none; }
+.hv__dd { stroke: var(--color-accent-text); stroke-dasharray: 4 4; fill: none; opacity: .8; }
+.hv__plan, .hv__act, .hv__fc { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: hv-draw 2.4s cubic-bezier(.16,1,.3,1) forwards; }
+.hv__plan { stroke: rgba(255,255,255,.55); }
+.hv__act { stroke: var(--color-accent-text); animation-delay: .5s; }
+.hv__fc { stroke: #f0b44a; stroke-dasharray: 2 6; stroke-dashoffset: 0; opacity: 0; animation: hv-in .8s 2.4s forwards; }
+.hv__pt { fill: var(--color-accent-text); opacity: 0; animation: hv-in .4s 2.2s forwards; }
+.hv__pulse { fill: none; stroke: var(--color-accent-text); opacity: 0; transform-box: fill-box; transform-origin: center; animation: hv-pulse 2s 2.6s ease-out infinite; }
+.hv__note { margin-top: var(--space-3); font-size: var(--text-sm); color: rgba(255,255,255,.72); line-height: 1.45; }
+.hv__note b { display: block; color: #fff; font-weight: 600; margin-bottom: 2px; }
+@keyframes hv-draw { to { stroke-dashoffset: 0; } }
+@keyframes hv-in { to { opacity: 1; } }
+@keyframes hv-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(4); } }
+@media (prefers-reduced-motion: reduce) { .hv__plan, .hv__act { stroke-dashoffset: 0; } .hv__fc, .hv__pt { opacity: 1; } .hv__pulse { display: none; } }

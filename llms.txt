@@ -1,0 +1,9 @@
+# Pennington Group Associates
+
+> Pennington Group Associates (Pennington Group LLC) is a project management and project controls practice for industrial capital projects and turnarounds, based in the greater Houston area, Texas. Services: project management, data analysis and visualization (Power BI, CPM schedule analysis), and project controls (cost, earned value, forecasting). The firm builds the VissRad software suite and VRSmartPlan.
+
+- [Services](https://penningtongrp.com/services.html)
+- [Software: VissRad and VRSmartPlan](https://penningtongrp.com/software.html)
+- [About](https://penningtongrp.com/about.html)
+- [Contact](https://penningtongrp.com/contact.html)
+- [VissRad](https://vissrad.com/)
